@@ -3,51 +3,257 @@
   height: 100vh;
   width: 100%;
 }
-.counter-inner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+
+.classcomponent {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: 400px;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  background-color: gainsboro;
-}
-@media screen and (max-width: 600px) {
-  .counter-inner {
-    width: 80%;
-    height: auto;
-    padding: 20px;
-    text-align: center;
-  }
-}
-.App .counter-inner h2 {
-  font-size: 2rem;
-  font-weight: 200;
-  margin-bottom: .5rem;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Arial', sans-serif;
 }
 
-.App .counter-inner h3 {
-  font-size: 4rem;
-  font-weight: 600;
-  margin-bottom: 2rem;
-  margin-top: 10px;
-  background-color: white;
-  padding: 10px 20px;
+.classcomponent .counter-inner {
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 350px;
+  animation: slideInLeft 0.6s ease-out;
+  position: static;
+  transform: none;
 }
-.counter-buttons {
-  button {
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.classcomponent .counter-inner h2 {
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.classcomponent .counter-display {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin: 2rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  background-color: transparent;
+  padding: 0;
+}
+
+.classcomponent .counter-display:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.classcomponent .counter-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.classcomponent .counter-buttons button {
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.classcomponent .counter-buttons button:first-child {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.classcomponent .counter-buttons button:last-child {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.classcomponent .counter-buttons button:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.classcomponent .counter-buttons button:active {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.functioncomponent {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  font-family: 'Arial', sans-serif;
+}
+
+.functioncomponent .counter-inner {
+  background: #ffffff;
+  padding: 3rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  min-width: 350px;
+  animation: bounceIn 0.8s ease-out;
+  border: 3px solid #11998e;
+  position: static;
+  transform: none;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.functioncomponent .counter-inner h2 {
+  color: #11998e;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.functioncomponent .counter-display {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #38ef7d;
+  margin: 2rem 0;
+  text-shadow: 3px 3px 6px rgba(17, 153, 142, 0.3);
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 0;
+}
+
+.functioncomponent .counter-display:hover {
+  transform: scale(1.15);
+  filter: brightness(1.2);
+}
+
+.functioncomponent .counter-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.functioncomponent .counter-buttons button {
+  width: 65px;
+  height: 65px;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 3px solid #11998e;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(17, 153, 142, 0.3);
+}
+
+.functioncomponent .counter-buttons button:first-child {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+}
+
+.functioncomponent .counter-buttons button:last-child {
+  background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+  color: white;
+  border-color: #ee0979;
+}
+
+.functioncomponent .counter-buttons button:hover {
+  transform: translateY(-8px) rotate(-5deg);
+  box-shadow: 0 12px 30px rgba(17, 153, 142, 0.4);
+}
+
+.functioncomponent .counter-buttons button:active {
+  transform: translateY(-3px) rotate(-2deg);
+  box-shadow: 0 6px 20px rgba(17, 153, 142, 0.3);
+}
+
+.functioncomponent .counter-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.classcomponent .counter-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 480px) {
+  .classcomponent .counter-inner {
+    min-width: 280px;
+    padding: 2rem 1.5rem;
+  }
+
+  .classcomponent .counter-inner h2 {
+    font-size: 1.2rem;
+  }
+
+  .classcomponent .counter-display {
+    font-size: 4rem;
+  }
+
+  .classcomponent .counter-buttons button {
+    width: 50px;
+    height: 50px;
     font-size: 1.5rem;
-    padding: 10px 20px;
-    margin: 0 10px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-    background-color: #007bff;
-    color: white;
-    transition: background-color 0.3s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .functioncomponent .counter-inner {
+    min-width: 280px;
+    padding: 2rem 1.5rem;
+  }
+
+  .functioncomponent .counter-inner h2 {
+    font-size: 1.2rem;
+  }
+
+  .functioncomponent .counter-display {
+    font-size: 4rem;
+  }
+
+  .functioncomponent .counter-buttons button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
   }
 }
